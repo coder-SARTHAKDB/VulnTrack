@@ -1,0 +1,10 @@
+# dependencies
+
+# This file lists the dependencies required for the project. Each line specifies a package and its version.
+
+
+
+
+
+
+                                                
