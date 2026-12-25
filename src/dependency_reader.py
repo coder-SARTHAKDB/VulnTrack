@@ -1,14 +1,23 @@
 from pathlib import Path
+import argparse
 
 def read_dependencies():
-    #Find the current file path of the script
-    current_file = Path(__file__).resolve()
 
-    #project root directory
-    project_root = current_file.parent.parent
+    parser = argparse.ArgumentParser()
+    parser.add_argument("project_dir", help="Path to the project directory containing the requirements.txt file.")
+    args = parser.parse_args()
+
+    #Find the project directory
+    project_dir = Path(args.project_dir)
+
+    if not project_dir.exists():
+        parser.error(f"The file {project_dir} does not exist.")
+
+    if not project_dir.is_dir():
+        parser.error(f"The file {project_dir} is not a directory.")
 
     #requirements file path
-    requirements_file_path = project_root / 'data' / 'requirements.txt'
+    requirements_file_path = project_dir / 'requirements.txt'
 
     project_requirements = {}
     try:
@@ -23,7 +32,7 @@ def read_dependencies():
 
 
     except FileNotFoundError:
-        print("The requirements file was not found.")
+        parser.error("The Project directory does not contain a requirements.txt file.")
     else:
         if project_requirements=={}: 
             print("No Requirements")

@@ -1,0 +1,6 @@
+#dependencies
+
+
+flask == 2.5.4
+numpy 
+requests == 2.31.0
